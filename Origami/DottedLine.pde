@@ -39,6 +39,7 @@ class DottedLine {
   void display() {
     
     stroke(0);
+    strokeWeight(5);
     fill(0);
     
     // temp variables used to track the position of the current line segment to draw
