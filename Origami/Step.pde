@@ -5,7 +5,9 @@ class Step {
   
   PVector foldProgress;
   
-  float distanceThreshold = 25;
+  boolean inProgress = false;
+  
+  float distanceThreshold = 50;
   
   Step(PVector start_, PVector end_) {
     
@@ -38,15 +40,37 @@ class Step {
   }
   
   void update() {
+    
+    // check for clicking on the foldProgress ellipse
      if (mousePressed && dist(foldProgress.x, foldProgress.y, mouseX, mouseY) < 30) {
-       
-       // Project a point from the mouse onto the vector between the start and end using the dot product
+       inProgress = true;
+     }
+     
+     // pause folding when mouse is released
+     if (!mousePressed) {
+       inProgress = false;
+     }
+     
+     // check if mouse is too far from the line during folding
+     if (inProgress && !checkDistanceFromCentre()) {
+       inProgress = false;
+       background(255, 0, 0);
+       println("Fold Failed");
+     }
+     
+     // check if the fold has been completed successfully
+     if (dist(foldProgress.x, foldProgress.y, end.x, end.y) < 10) {
+       println("Fold Complete");
+     }
+     
+     // updates the foldProgress dot
+     if (inProgress) {
+             // Projects a point from the mouse onto the vector between the start and end using the dot product
        PVector dir = end.copy().sub(start);
        PVector mouse = new PVector(mouseX, mouseY).sub(start);
        float dot = mouse.dot(dir) / dir.dot(dir);
        
-       foldProgress = start.copy().add(dir.copy().mult(dot));
-       
+       foldProgress = start.copy().add(dir.copy().mult(dot)); 
      }
   }
   
