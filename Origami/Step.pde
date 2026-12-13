@@ -17,8 +17,8 @@ class Step {
   
   void display() {
     
-    strokeWeight(80);
-    stroke(200, 100);
+    strokeWeight(distanceThreshold * 2);
+    stroke(100, 100);
     
     line(start.x, start.y, end.x, end.y);
     
@@ -39,9 +39,23 @@ class Step {
   
   void update() {
      if (mousePressed && dist(foldProgress.x, foldProgress.y, mouseX, mouseY) < 30) {
-       foldProgress.x = mouseX;
-       foldProgress.y = mouseY;
+       
+       // Project a point from the mouse onto the vector between the start and end using the dot product
+       PVector dir = end.copy().sub(start);
+       PVector mouse = new PVector(mouseX, mouseY).sub(start);
+       float dot = mouse.dot(dir) / dir.dot(dir);
+       
+       foldProgress = start.copy().add(dir.copy().mult(dot));
+       
      }
   }
   
+  // detects if the mouse's distance from the guide is past the distance threshold using a formula that calculates the perpendicular distance from the start and end points
+  boolean checkDistanceFromCentre() {
+    return (abs((end.y - start.y) * mouseX - (end.x - start.x) * mouseY + end.x * start.y - end.y * start.x) / sqrt( (end.y - start.y) * (end.y - start.y) + (end.x - start.x) * (end.x - start.x)) < distanceThreshold);
+  }
+  
 }
+
+
+  
