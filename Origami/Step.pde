@@ -7,7 +7,7 @@ class Step {
   
   boolean inProgress = false;
   
-  float distanceThreshold = 50;
+  float distanceThreshold = 25;
   
   Step(PVector start_, PVector end_) {
     
@@ -65,12 +65,18 @@ class Step {
      
      // updates the foldProgress dot
      if (inProgress) {
-             // Projects a point from the mouse onto the vector between the start and end using the dot product
+       
+       // Projects a point from the mouse onto the vector between the start and end using the dot product
        PVector dir = end.copy().sub(start);
        PVector mouse = new PVector(mouseX, mouseY).sub(start);
        float dot = mouse.dot(dir) / dir.dot(dir);
        
-       foldProgress = start.copy().add(dir.copy().mult(dot)); 
+       // constrains foldProgress to between the start and end points
+       if (dist(mouseX, mouseY, start.x, start.y) + dist(mouseX, mouseY, end.x, end.y) < dist(start.x, start.y, end.x, end.y) * 1.01){
+         foldProgress = start.copy().add(dir.copy().mult(dot)); 
+       }
+      
+       
      }
   }
   
