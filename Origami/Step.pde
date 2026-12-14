@@ -7,6 +7,8 @@ class Step {
   
   boolean inProgress = false;
   
+  int foldState = 0;
+  
   float distanceThreshold = 25;
   
   Step(PVector start_, PVector end_) {
@@ -51,17 +53,21 @@ class Step {
        inProgress = false;
      }
      
-     // check if mouse is too far from the line during folding
-     if (inProgress && !checkDistanceFromCentre()) {
-       inProgress = false;
-       background(255, 0, 0);
-       println("Fold Failed");
-     }
      
-     // check if the fold has been completed successfully
-     if (dist(foldProgress.x, foldProgress.y, end.x, end.y) < 10) {
-       println("Fold Complete");
-     }
+     // check if mouse is too far from the line during folding
+    if (inProgress && !checkDistanceFromCentre()) {
+      inProgress = false;
+      //background(255, 0, 0);
+      //println("Fold Failed");
+      foldState = -1;
+    }
+    
+    // check if the fold has been completed successfully
+    if (dist(foldProgress.x, foldProgress.y, end.x, end.y) < 10) {
+      //println("Fold Complete");
+      foldState = 1;
+    }
+     
      
      // updates the foldProgress dot
      if (inProgress) {
@@ -84,8 +90,5 @@ class Step {
   boolean checkDistanceFromCentre() {
     return (abs((end.y - start.y) * mouseX - (end.x - start.x) * mouseY + end.x * start.y - end.y * start.x) / sqrt( (end.y - start.y) * (end.y - start.y) + (end.x - start.x) * (end.x - start.x)) < distanceThreshold);
   }
-  
+
 }
-
-
-  
