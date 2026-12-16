@@ -14,46 +14,48 @@ class Step {
   
   float distanceThreshold = 25;
   
-  Step(PVector start_, PVector end_) {
+  ArrayList<DottedLine> foldLines = new ArrayList<DottedLine>();
+  
+  Step(PVector start_, PVector end_, PVector foldStart_, PVector foldEnd_, boolean isMountain_) {
     
     start = new PVector(start_.x, start_.y);
     end = new PVector(end_.x, end_.y);
     
     foldProgress = new PVector(start_.x, start_.y);
+   
+    foldLines.add(new DottedLine(foldStart_, foldEnd_, isMountain_));
   }
   
   void display() {
     
+    for(DottedLine l : foldLines) {
+      l.display();
+    }
     
     
-    strokeWeight(distanceThreshold * 2);
-    stroke(100, 100);
+    // show fold information if inProgress = true
+    if (inProgress) {
+      
+      // distanceThreshold guideline
+      strokeWeight(distanceThreshold * 2);
+      stroke(100, 100);
+      line(start.x, start.y, end.x, end.y);
+      
+      //fold information
+      stroke(0);
+      strokeWeight(5);
+      //fill(sin(frameCount / 20.0) * 150 + 200); 
+      noFill();
+      
+      //ellipse(end.x, end.y, distanceThreshold * 2 * (sin(frameCount / 20.0)), distanceThreshold * 2 * (sin(frameCount / 20.0)));
+      circle(end.x, end.y, distanceThreshold * 2 + (sin(frameCount / 30.0) + 0.5) * 25);
+    }
     
-    line(start.x, start.y, end.x, end.y);
-    
+    // curret progress information
     stroke(0);
-    strokeWeight(5);
-    
-    stroke(0);
-    line(start.x, start.y, foldProgress.x, foldProgress.y);
-    
-    stroke(100);
-    line(end.x, end.y, foldProgress.x, foldProgress.y);
-    
-    stroke(0);
-    
-    
-    // progress points
-    fill(255, 0, 0);
-    ellipse(start.x, start.y, distanceThreshold * 2, distanceThreshold * 2);
-    
-    fill(0, 255, 0);
-    ellipse(end.x, end.y, distanceThreshold * 2, distanceThreshold * 2);
-    
-    fill(0, 0, 255);
+    fill(255);
     ellipse(foldProgress.x, foldProgress.y, distanceThreshold * 2, distanceThreshold * 2);
-    
-    
+        
   }
   
   void update() {
@@ -67,7 +69,6 @@ class Step {
      if (!mousePressed) {
        inProgress = false;
      }
-     
      
      // check if mouse is too far from the line during folding
     if (inProgress && !checkDistanceFromCentre()) {
@@ -94,9 +95,7 @@ class Step {
        // constrains foldProgress to between the start and end points
        if (dist(mouseX, mouseY, start.x, start.y) + dist(mouseX, mouseY, end.x, end.y) < dist(start.x, start.y, end.x, end.y) * 1.01){
          foldProgress = start.copy().add(dir.copy().mult(dot)); 
-       }
-      
-       
+       } 
      }
   }
   

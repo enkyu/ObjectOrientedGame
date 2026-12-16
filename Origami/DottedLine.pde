@@ -10,7 +10,6 @@ class DottedLine {
   
   float slope;
   
-  
   // constructor
   DottedLine(PVector start_, PVector end_, boolean isMountain_) {
     
@@ -34,7 +33,6 @@ class DottedLine {
     
   }
   
-  
   // draws the dotted line
   void display() {
     
@@ -45,8 +43,6 @@ class DottedLine {
     // temp variables used to track the position of the current line segment to draw
     float x = start.x;
     float y = start.y;
-    
-    
     
     // tests for and draws if the line is vertical
     if (start.x == end.x) {

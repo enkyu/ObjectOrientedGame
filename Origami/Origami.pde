@@ -23,19 +23,17 @@ void setup() {
   size(800, 800);
   
   strokeWeight(5);
-  
-  valley = new DottedLine(new PVector(100, 400), new PVector(700, 400), false);
 
   steps = new ArrayList<Step>();
   
   // precreases
-  steps.add(new Step(new PVector(400, 100), new PVector(400, 700)));
-  steps.add(new Step(new PVector(100, 400), new PVector(700, 400)));
-  steps.add(new Step(new PVector(250, 250), new PVector(550, 550)));
-  steps.add(new Step(new PVector(550, 250), new PVector(250, 550)));
+  steps.add(new Step(new PVector(400, 100), new PVector(400, 700), new PVector(100, 400), new PVector(700, 400), false));
+  steps.add(new Step(new PVector(100, 400), new PVector(700, 400), new PVector(400, 100), new PVector(400, 700), false));
+  steps.add(new Step(new PVector(250, 250), new PVector(550, 550), new PVector(550, 250), new PVector(250, 550), false));
+  steps.add(new Step(new PVector(550, 250), new PVector(250, 550), new PVector(250, 250), new PVector(550, 550), false));
   
   // collapse
-  steps.add(new Step(new PVector(400, 100), new PVector(400, 700)));
+  steps.add(new Step(new PVector(400, 100), new PVector(400, 700), new PVector(100, 400), new PVector(700, 400), false));
   
   lives = 3;
   currentStep = 0;
@@ -52,10 +50,23 @@ void draw() {
 
   noStroke();
   
-  fill(200);
-  triangle(400, 100, 100, 400, 700, 400);
-  fill(150);
-  triangle(400, 700, 100, 400, 700, 400);
+  // paper
+  fill(220);
+  stroke(0);
+  
+  //triangle(400, 100, 100, 400, 700, 400);
+  //triangle(400, 700, 100, 400, 700, 400);
+  
+  beginShape();
+  
+  vertex(400, 100);
+  vertex(700, 400);
+  vertex(400, 700);
+  vertex(100, 400);
+  
+  vertex(400, 100);
+  
+  endShape();
   
     if (lives <= 0) {
     
@@ -73,8 +84,6 @@ void draw() {
     lives = 3;
   }
   
-  valley.display();
-  
   steps.get(currentStep).update();
   steps.get(currentStep).display();
   
@@ -89,14 +98,6 @@ void draw() {
     steps.get(currentStep).foldState = 0;
     currentStep++;
   }
-  
-  if (steps.get(currentStep).checkDistanceFromCentre()) {
-    fill(0, 255, 0);
-  } else {
-    fill(255, 0, 0);
-  }
-  
-  ellipse(50,50,30,30);
   
 }
 
