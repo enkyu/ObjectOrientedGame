@@ -8,6 +8,9 @@ class Step {
   boolean inProgress = false;
   
   int foldState = 0;
+  // -1 = fold failed
+  //  0 = fold in progress
+  //  1 = fold complete
   
   float distanceThreshold = 25;
   
@@ -21,6 +24,8 @@ class Step {
   
   void display() {
     
+    
+    
     strokeWeight(distanceThreshold * 2);
     stroke(100, 100);
     
@@ -29,15 +34,25 @@ class Step {
     stroke(0);
     strokeWeight(5);
     
+    stroke(0);
+    line(start.x, start.y, foldProgress.x, foldProgress.y);
     
+    stroke(100);
+    line(end.x, end.y, foldProgress.x, foldProgress.y);
+    
+    stroke(0);
+    
+    
+    // progress points
     fill(255, 0, 0);
-    ellipse(start.x, start.y, 50, 50);
+    ellipse(start.x, start.y, distanceThreshold * 2, distanceThreshold * 2);
     
     fill(0, 255, 0);
-    ellipse(end.x, end.y, 50, 50);
+    ellipse(end.x, end.y, distanceThreshold * 2, distanceThreshold * 2);
     
     fill(0, 0, 255);
-    ellipse(foldProgress.x, foldProgress.y, 50, 50);
+    ellipse(foldProgress.x, foldProgress.y, distanceThreshold * 2, distanceThreshold * 2);
+    
     
   }
   
@@ -67,7 +82,6 @@ class Step {
       //println("Fold Complete");
       foldState = 1;
     }
-     
      
      // updates the foldProgress dot
      if (inProgress) {
