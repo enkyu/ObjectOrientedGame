@@ -5,6 +5,8 @@ class Step {
   
   PVector foldProgress;
   
+  float progressPercentage = 0;
+  
   boolean inProgress = false;
   
   int foldState = 0;
@@ -97,6 +99,11 @@ class Step {
          foldProgress = start.copy().add(dir.copy().mult(dot)); 
        } 
      }
+     
+     // calculates the t value used for interpolation of drawing the paper
+     progressPercentage = ((foldProgress.x - start.x) * (end.x - start.x) + (foldProgress.y - start.y) * (end.y - start.y)) / ((end.x - start.x) * (end.x - start.x) + (end.y - start.y) * (end.y - start.y));
+     fill(0);
+     text(progressPercentage, 30, 30);
   }
   
   // detects if the mouse's distance from the guide is past the distance threshold using a formula that calculates the perpendicular distance from the start and end points

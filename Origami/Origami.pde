@@ -9,14 +9,12 @@
 //  Vector projection for Fold Simulation
 //  https://www.khanacademy.org/math/linear-algebra/matrix-transformations/lin-trans-examples/v/introduction-to-projections
 
-DottedLine valley;
-DottedLine mountain;
-
 int lives;
 int currentStep;
 
 ArrayList<Step> steps; // ArrayList of the current and future steps
 
+Paper paper = new Paper();
 
 void setup() {
   
@@ -28,9 +26,16 @@ void setup() {
   
   // precreases
   steps.add(new Step(new PVector(400, 100), new PVector(400, 700), new PVector(100, 400), new PVector(700, 400), false));
+  steps.add(new Step(new PVector(400, 700), new PVector(400, 100), new PVector(100, 400), new PVector(700, 400), false));
+  
   steps.add(new Step(new PVector(100, 400), new PVector(700, 400), new PVector(400, 100), new PVector(400, 700), false));
+  steps.add(new Step(new PVector(700, 400), new PVector(100, 400), new PVector(400, 100), new PVector(400, 700), false));
+  
   steps.add(new Step(new PVector(250, 250), new PVector(550, 550), new PVector(550, 250), new PVector(250, 550), false));
+  steps.add(new Step(new PVector(550, 550), new PVector(250, 250), new PVector(550, 250), new PVector(250, 550), false));
+  
   steps.add(new Step(new PVector(550, 250), new PVector(250, 550), new PVector(250, 250), new PVector(550, 550), false));
+  steps.add(new Step(new PVector(250, 550), new PVector(550, 250), new PVector(250, 250), new PVector(550, 550), false));
   
   // collapse
   steps.add(new Step(new PVector(400, 100), new PVector(400, 700), new PVector(100, 400), new PVector(700, 400), false));
@@ -51,22 +56,24 @@ void draw() {
   noStroke();
   
   // paper
-  fill(220);
-  stroke(0);
+  //fill(220);
+  //stroke(0);
   
-  //triangle(400, 100, 100, 400, 700, 400);
-  //triangle(400, 700, 100, 400, 700, 400);
+  //beginShape();
   
-  beginShape();
+  //vertex(400, 100);
+  //vertex(700, 400);
+  //vertex(400, 700);
+  //vertex(100, 400);
   
-  vertex(400, 100);
-  vertex(700, 400);
-  vertex(400, 700);
-  vertex(100, 400);
+  //vertex(400, 100);
   
-  vertex(400, 100);
+  //endShape();
   
-  endShape();
+  
+  paper.display(currentStep, steps.get(currentStep).progressPercentage);
+  
+  
   
     if (lives <= 0) {
     
