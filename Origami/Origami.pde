@@ -40,6 +40,11 @@ void setup() {
   // collapse
   steps.add(new Step(new PVector(400, 100), new PVector(400, 700), new PVector(100, 400), new PVector(700, 400), false));
   
+  
+  
+  // temp
+  steps.add(new Step(new PVector(400, 100), new PVector(400, 700), new PVector(100, 400), new PVector(700, 400), false));
+  
   lives = 3;
   currentStep = 0;
 }
