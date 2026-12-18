@@ -1,6 +1,10 @@
 //  Programming 1: Object Oriented Game
 //  Noah Quintos - 2026
 
+// CONTROLS
+
+//  Click and drag the point to the designated point while staying inside the shown boundaries in order to complete the fold.
+
 //  REFERENCES
 
 //  Finding a point's distance from a line for Fold Simulation
@@ -40,12 +44,13 @@ void setup() {
   // collapse
   steps.add(new Step(new PVector(400, 100), new PVector(400, 700), new PVector(100, 400), new PVector(700, 400), false));
   
+  // open & squash
+  steps.add(new Step(new PVector(400, 700), new PVector(400, 100), new PVector(100, 400), new PVector(700, 400), false));
   
+  // sides
+  steps.add(new Step(new PVector(700, 400), new PVector(400, 350), new PVector(400, 700), new PVector(600, 300), false));
   
-  // temp
-  steps.add(new Step(new PVector(400, 100), new PVector(400, 700), new PVector(100, 400), new PVector(700, 400), false));
-  
-  lives = 3;
+  lives = 99;
   currentStep = 0;
 }
 

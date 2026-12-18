@@ -81,7 +81,7 @@ class Step {
     }
     
     // check if the fold has been completed successfully
-    if (dist(foldProgress.x, foldProgress.y, end.x, end.y) < 20) {
+    if (dist(foldProgress.x, foldProgress.y, end.x, end.y) < 10) {
       //println("Fold Complete");
       foldState = 1;
     }
@@ -102,7 +102,9 @@ class Step {
      
      // calculates the t value used for interpolation of drawing the paper
      progressPercentage = ((foldProgress.x - start.x) * (end.x - start.x) + (foldProgress.y - start.y) * (end.y - start.y)) / ((end.x - start.x) * (end.x - start.x) + (end.y - start.y) * (end.y - start.y));
-
+      
+     fill(0);
+     text(progressPercentage, 50, 50);
   }
   
   // detects if the mouse's distance from the guide is past the distance threshold using a formula that calculates the perpendicular distance from the start and end points
