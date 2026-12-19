@@ -328,33 +328,50 @@ class Paper {
                   
       new Segment(new Vertex(new PVector(550, 550), new PVector(400, 490)),
                   new Vertex(new PVector(490, 490)),
-                  new Vertex(new PVector(400, 700), new PVector(400, 280)), true, 0),
+                  new Vertex(new PVector(400, 700), new PVector(400, 280)), true, 0)
                  
     },
     
     // step 10
     {
-      new Segment(new Vertex(new PVector(400, 100)),
-                  new Vertex(new PVector(700, 400)),
-                  new Vertex(new PVector(400, 700)),
-                  new Vertex(new PVector(100, 400)), true, 0)
+      new Segment(new Vertex(new PVector(400, 700), new PVector(400, 280)),
+                  new Vertex(new PVector(310, 490)),
+                  new Vertex(new PVector(400, 490)), true, 0),
+                  
+      new Segment(new Vertex(new PVector(310, 490)),
+                  new Vertex(new PVector(400, 280)),
+                  new Vertex(new PVector(400, 490)), true, 0),
+      
+      new Segment(new Vertex(new PVector(400, 490)),
+                  new Vertex(new PVector(400, 280)),
+                  new Vertex(new PVector(490, 490)), true, 0),
+                  
+      new Segment(new Vertex(new PVector(400, 700)),
+                  new Vertex(new PVector(400, 490)),
+                  new Vertex(new PVector(490, 490)), true, 0)
+                  
     },
     
-    // temp step
+    // step 11
     {
-      new Segment(new Vertex(new PVector(400, 100)),
-                  new Vertex(new PVector(700, 400)),
-                  new Vertex(new PVector(400, 700)),
-                  new Vertex(new PVector(100, 400)), true, 0)
-    },
+      new Segment(new Vertex(new PVector(400, 700), new PVector(400, 280)),
+                  new Vertex(new PVector(400, 490)),
+                  new Vertex(new PVector(490, 490)), true, 0),
+                  
+      new Segment(new Vertex(new PVector(400, 280)),
+                  new Vertex(new PVector(310, 490)),
+                  new Vertex(new PVector(400, 490)), true, 0),
+                  
+      new Segment(new Vertex(new PVector(310, 490)),
+                  new Vertex(new PVector(400, 280)),
+                  new Vertex(new PVector(400, 490)), true, 0),
+      
+      new Segment(new Vertex(new PVector(400, 490)),
+                  new Vertex(new PVector(400, 280)),
+                  new Vertex(new PVector(490, 490)), true, 0)
+                  
+    }
     
-    // temp step
-    {
-      new Segment(new Vertex(new PVector(400, 100)),
-                  new Vertex(new PVector(700, 400)),
-                  new Vertex(new PVector(400, 700)),
-                  new Vertex(new PVector(100, 400)), true, 0)
-    },
   };
 
   Paper() {
