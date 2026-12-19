@@ -21,7 +21,10 @@ ArrayList<Confetti> confetti;
 
 color col; // paper colour
 
-boolean inGame;
+int currentScreen;
+// 0 = start screen
+// 1 = in game
+// 2 = game over
 
 Paper paper = new Paper();
 
@@ -66,15 +69,25 @@ void setup() {
   
   lives = 3;
   currentStep = 0;
+  currentScreen = 0;
   
-  inGame = false;
 }
 
 void draw() {
   
   background(80, 80, 100);
   
-  if (inGame) {
+  if (currentScreen == 0) {
+    // start screen
+   
+    fill(255);
+    ellipse(400, 400, 200, 200);
+    
+    fill(col);
+    triangle(370, 350, 370, 450, 450, 400);
+    
+  } else if (currentScreen == 1) {
+    // gameplay screen
   
     displayLives();
   
@@ -97,7 +110,7 @@ void draw() {
       }
       
       lives = 3;
-      inGame = false;
+      currentScreen = 2;
     }
     
     steps.get(currentStep).update();
@@ -123,16 +136,32 @@ void draw() {
     
     updateConfetti();
     
-  } else {
-   
-    fill(255);
-    ellipse(400, 400, 200, 200);
+  } else if (currentScreen == 2) {
+    // game over screen
     
+    fill(0);
+    textSize(50);
+    
+    text("Game Over", 285, 300);
+    
+    fill(255);
+    rect(400, 450, 200, 100);
+    
+    // draws a back arrow
     fill(col);
-    triangle(370, 350, 370, 450, 450, 400);
+    beginShape();
+    
+    vertex(320, 450);
+    vertex(360, 425);
+    vertex(360, 440);
+    vertex(480, 440);
+    vertex(480, 460);
+    vertex(360, 460);
+    vertex(360, 475);
+    
+    endShape(CLOSE);
     
   }
-  
 }
 
 void displayLives() {
@@ -174,12 +203,14 @@ void displayLives() {
   }
 }
 
+// check UI button presses
 void mousePressed() {
   
-  if (!inGame && dist(mouseX, mouseY, 400, 400) <= 100) {
-      //println("start");
-      inGame = true;
-    }
+  if (currentScreen == 0 && dist(mouseX, mouseY, 400, 400) <= 100) {
+    currentScreen = 1;
+  } else if (currentScreen == 2 && mouseX > 300 && mouseX < 500 && mouseY > 400 && mouseY < 500) {
+    currentScreen = 0;
+  }
     
 }
 
