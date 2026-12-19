@@ -17,6 +17,7 @@ int lives;
 int currentStep;
 
 ArrayList<Step> steps; // ArrayList of the current and future steps
+ArrayList<Confetti> confetti;
 
 color col; // paper colour
 
@@ -31,8 +32,10 @@ void setup() {
   strokeWeight(5);
   
   rectMode(CENTER);
+  ellipseMode(CENTER);
 
   steps = new ArrayList<Step>();
+  confetti = new ArrayList<Confetti>();
   
   col = color(random(100, 255), random(100, 255), random(100, 255));
   
@@ -74,11 +77,6 @@ void draw() {
   if (inGame) {
   
     displayLives();
-    
-    fill(0);
-    textSize(30);
-    text("lives: " + lives, 680, 50);
-    text("step: " + currentStep, 680, 80);
   
     noStroke();
     
@@ -88,7 +86,7 @@ void draw() {
     
       if (lives <= 0) {
       
-      println("reset");
+      //println("reset");
       
       currentStep = 0;
       
@@ -113,9 +111,18 @@ void draw() {
       
     } else if (steps.get(currentStep).foldState == 1) {
       //fold successful
+      
+      for (int i = 0;  i < 50; i++) {
+        confetti.add(new Confetti(steps.get(currentStep).end)); 
+      }
+      
+      
       steps.get(currentStep).foldState = 0;
       currentStep++;
     }
+    
+    updateConfetti();
+    
   } else {
    
     fill(255);
@@ -125,6 +132,7 @@ void draw() {
     triangle(370, 350, 370, 450, 450, 400);
     
   }
+  
 }
 
 void displayLives() {
@@ -133,6 +141,7 @@ void displayLives() {
   for (int i = 0; i < 3; i ++) {
     
     fill(0);
+    stroke(0);
     
     beginShape();
     
@@ -150,6 +159,7 @@ void displayLives() {
   for (int i = 0; i < lives; i ++) {
     
     fill(255, 80, 80);
+    stroke(0);
     
     beginShape();
     
@@ -165,8 +175,23 @@ void displayLives() {
 }
 
 void mousePressed() {
+  
   if (!inGame && dist(mouseX, mouseY, 400, 400) <= 100) {
-      println("start");
+      //println("start");
       inGame = true;
     }
+    
+}
+
+void updateConfetti() {
+  
+  for(int i = confetti.size() - 1; i >= 0; i--) {
+    confetti.get(i).update();
+    confetti.get(i).display();
+    
+    if (confetti.get(i).lifespan >= confetti.get(i).maxLifespan) {
+      confetti.remove(i); 
+    }
+  }
+  
 }
