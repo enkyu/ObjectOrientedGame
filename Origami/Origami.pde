@@ -20,6 +20,8 @@ ArrayList<Step> steps; // ArrayList of the current and future steps
 
 color col; // paper colour
 
+boolean inGame;
+
 Paper paper = new Paper();
 
 void setup() {
@@ -27,6 +29,8 @@ void setup() {
   size(800, 800);
   
   strokeWeight(5);
+  
+  rectMode(CENTER);
 
   steps = new ArrayList<Step>();
   
@@ -57,58 +61,112 @@ void setup() {
   steps.add(new Step(new PVector(400, 700), new PVector(400, 280), new PVector(310, 490), new PVector(490, 490), false));
   steps.add(new Step(new PVector(400, 700), new PVector(400, 280), new PVector(310, 490), new PVector(490, 490), false));
   
-  lives = 99;
-  currentStep = 8;
+  lives = 3;
+  currentStep = 0;
+  
+  inGame = false;
 }
 
 void draw() {
   
-  background(60, 60, 80);
+  background(80, 80, 100);
   
-  fill(0);
-  textSize(30);
-  text("lives: " + lives, 680, 50);
-  text("step: " + currentStep, 680, 80);
-
-  noStroke();
+  if (inGame) {
   
-  paper.display(currentStep, steps.get(currentStep).progressPercentage, col);
-  
-  
-  
-    if (lives <= 0) {
+    displayLives();
     
-    println("reset");
+    fill(0);
+    textSize(30);
+    text("lives: " + lives, 680, 50);
+    text("step: " + currentStep, 680, 80);
+  
+    noStroke();
     
-    currentStep = 0;
+    paper.display(currentStep, steps.get(currentStep).progressPercentage, col);
     
-    for(Step s : steps) {
-      s.foldState = 0;
-      s.inProgress = false;
-      s.foldProgress = s.start.copy();
+    
+    
+      if (lives <= 0) {
+      
+      println("reset");
+      
+      currentStep = 0;
+      
+      for(Step s : steps) {
+        s.foldState = 0;
+        s.inProgress = false;
+        s.foldProgress = s.start.copy();
+      }
+      
+      lives = 3;
+      inGame = false;
     }
     
+    steps.get(currentStep).update();
+    steps.get(currentStep).display();
     
-    lives = 3;
-  }
-  
-  steps.get(currentStep).update();
-  steps.get(currentStep).display();
-  
-  if (steps.get(currentStep).foldState == -1) {
-    // fold failed
-    steps.get(currentStep).foldState = 0;
-    steps.get(currentStep).foldProgress = steps.get(currentStep).start;
-    lives--;
+    if (steps.get(currentStep).foldState == -1) {
+      // fold failed
+      steps.get(currentStep).foldState = 0;
+      steps.get(currentStep).foldProgress = steps.get(currentStep).start;
+      lives--;
+      
+    } else if (steps.get(currentStep).foldState == 1) {
+      //fold successful
+      steps.get(currentStep).foldState = 0;
+      currentStep++;
+    }
+  } else {
+   
+    fill(255);
+    ellipse(400, 400, 200, 200);
     
-  } else if (steps.get(currentStep).foldState == 1) {
-    //fold successful
-    steps.get(currentStep).foldState = 0;
-    currentStep++;
+    fill(col);
+    triangle(370, 350, 370, 450, 450, 400);
+    
   }
-  
 }
 
-void keyPressed() {
-  println(steps.size()); 
+void displayLives() {
+  
+  // empty hearts
+  for (int i = 0; i < 3; i ++) {
+    
+    fill(0);
+    
+    beginShape();
+    
+    vertex(40 + (i * 100), 60);
+    vertex(60 + (i * 100), 40);
+    vertex(80 + (i * 100), 60);
+    vertex(100 + (i * 100), 40);
+    vertex(120 + (i * 100), 60);
+    vertex(80 + (i * 100), 100);
+    
+    endShape(CLOSE);
+  }
+  
+  // full hearts
+  for (int i = 0; i < lives; i ++) {
+    
+    fill(255, 80, 80);
+    
+    beginShape();
+    
+    vertex(40 + (i * 100), 60);
+    vertex(60 + (i * 100), 40);
+    vertex(80 + (i * 100), 60);
+    vertex(100 + (i * 100), 40);
+    vertex(120 + (i * 100), 60);
+    vertex(80 + (i * 100), 100);
+    
+    endShape(CLOSE);
+  }
+}
+
+void mousePressed() {
+  if (!inGame && dist(mouseX, mouseY, 400, 400) <= 100) {
+      println("start");
+      inGame = true;
+    }
 }

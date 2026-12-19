@@ -40,7 +40,7 @@ class Step {
       
       // distanceThreshold guideline
       strokeWeight(distanceThreshold * 2);
-      stroke(100, 100);
+      stroke(150, 100);
       line(start.x, start.y, end.x, end.y);
       
       //fold information
@@ -104,7 +104,7 @@ class Step {
      progressPercentage = ((foldProgress.x - start.x) * (end.x - start.x) + (foldProgress.y - start.y) * (end.y - start.y)) / ((end.x - start.x) * (end.x - start.x) + (end.y - start.y) * (end.y - start.y));
       
      fill(0);
-     text(progressPercentage, 50, 50);
+     //text(progressPercentage, 50, 50);
   }
   
   // detects if the mouse's distance from the guide is past the distance threshold using a formula that calculates the perpendicular distance from the start and end points
