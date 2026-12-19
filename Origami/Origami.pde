@@ -68,7 +68,7 @@ void setup() {
   steps.add(new Step(new PVector(400, 700), new PVector(400, 280), new PVector(310, 490), new PVector(490, 490), false));
   
   lives = 3;
-  currentStep = 0;
+  currentStep = 10;
   currentScreen = 0;
   
 }
@@ -95,11 +95,7 @@ void draw() {
     
     paper.display(currentStep, steps.get(currentStep).progressPercentage, col);
     
-    
-    
       if (lives <= 0) {
-      
-      //println("reset");
       
       currentStep = 0;
       
@@ -128,10 +124,30 @@ void draw() {
       for (int i = 0;  i < 50; i++) {
         confetti.add(new Confetti(steps.get(currentStep).end)); 
       }
-      
-      
+     
       steps.get(currentStep).foldState = 0;
-      currentStep++;
+      
+      // test if steps has reached the end
+      if (currentStep != steps.size() - 1) {
+        currentStep++;
+      } else {
+        currentStep = 0;
+      
+        // reset game
+        for(Step s : steps) {
+          s.foldState = 0;
+          s.inProgress = false;
+          s.foldProgress = s.start.copy();
+        }
+        
+        for(int i = confetti.size() - 1; i >= 0; i--) {
+          confetti.remove(i);
+        }
+        
+        lives = 3;
+        currentScreen = 3;
+      }
+      
     }
     
     updateConfetti();
@@ -142,13 +158,40 @@ void draw() {
     fill(0);
     textSize(50);
     
-    text("Game Over", 285, 300);
+    text("Game Over!", 285, 300);
     
     fill(255);
     rect(400, 450, 200, 100);
     
     // draws a back arrow
     fill(col);
+    stroke(0);
+    beginShape();
+    
+    vertex(320, 450);
+    vertex(360, 425);
+    vertex(360, 440);
+    vertex(480, 440);
+    vertex(480, 460);
+    vertex(360, 460);
+    vertex(360, 475);
+    
+    endShape(CLOSE);
+    
+  } else if (currentScreen == 3) {
+    // game over screen
+    
+    fill(0);
+    textSize(50);
+    
+    text("You Win!", 310, 300);
+    
+    fill(255);
+    rect(400, 450, 200, 100);
+    
+    // draws a back arrow
+    fill(col);
+    stroke(0);
     beginShape();
     
     vertex(320, 450);
@@ -208,7 +251,7 @@ void mousePressed() {
   
   if (currentScreen == 0 && dist(mouseX, mouseY, 400, 400) <= 100) {
     currentScreen = 1;
-  } else if (currentScreen == 2 && mouseX > 300 && mouseX < 500 && mouseY > 400 && mouseY < 500) {
+  } else if ((currentScreen == 2 || currentScreen == 3) && mouseX > 300 && mouseX < 500 && mouseY > 400 && mouseY < 500) {
     currentScreen = 0;
   }
     
