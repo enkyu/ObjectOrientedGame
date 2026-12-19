@@ -23,6 +23,7 @@ class Confetti {
     col = color(random(255), random(255), random(255), random(100,255));
   }
   
+  // draws the confetti
   void display() {
     
     noStroke();
@@ -31,6 +32,7 @@ class Confetti {
     
   }
   
+  // updates position, velocity, and lifespan
   void update() {
     
     velocity = velocity.add(acceleration);

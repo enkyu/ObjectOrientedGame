@@ -96,6 +96,7 @@ void draw() {
     
     paper.display(currentStep, steps.get(currentStep).progressPercentage, col);
     
+      // resets game if out of lives
       if (lives <= 0) {
       
       currentStep = 0;
@@ -113,6 +114,7 @@ void draw() {
     steps.get(currentStep).update();
     steps.get(currentStep).display();
     
+    // checks the current fold state
     if (steps.get(currentStep).foldState == -1) {
       // fold failed
       steps.get(currentStep).foldState = 0;
@@ -141,6 +143,7 @@ void draw() {
           s.foldProgress = s.start.copy();
         }
         
+        // clears confetti Arraylist
         for(int i = confetti.size() - 1; i >= 0; i--) {
           confetti.remove(i);
         }
@@ -226,6 +229,7 @@ void displayLives() {
     fill(0);
     stroke(0);
     
+    //draws an empty heart
     beginShape();
     
     vertex(40 + (i * 100), 60);
@@ -244,6 +248,7 @@ void displayLives() {
     fill(255, 80, 80);
     stroke(0);
     
+    // draws a heart
     beginShape();
     
     vertex(40 + (i * 100), 60);
@@ -282,9 +287,4 @@ void updateConfetti() {
       confetti.remove(i); 
     }
   }
-  
-}
-
-void keyPressed() {
-  print(mouseX + ", " + mouseY + ", "); 
 }

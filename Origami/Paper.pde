@@ -1,6 +1,6 @@
 class Paper {
 
-  // encoded vertex information for each step
+  // encoded vertex & lerp information for each step
   Segment[][] segmentsPerStep = {
 
     // step 0

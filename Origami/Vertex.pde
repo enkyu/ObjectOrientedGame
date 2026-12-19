@@ -5,7 +5,6 @@ class Vertex {
   
   boolean isDynamic;
   
-  
   // contructor for static vertices
   Vertex(PVector start_) {
    
@@ -26,6 +25,7 @@ class Vertex {
  PVector position(float t) {
    
    if (isDynamic) {
+     // lerps position between start and end position based on fold progess
      return new PVector(lerp(start.x, end.x, t), lerp(start.y, end.y, t));
    } else {
      return start; 

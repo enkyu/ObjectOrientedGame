@@ -46,10 +46,9 @@ class Step {
       //fold information
       stroke(0);
       strokeWeight(5);
-      //fill(sin(frameCount / 20.0) * 150 + 200); 
+      
       noFill();
       
-      //ellipse(end.x, end.y, distanceThreshold * 2 * (sin(frameCount / 20.0)), distanceThreshold * 2 * (sin(frameCount / 20.0)));
       circle(end.x, end.y, distanceThreshold * 2 + (sin(frameCount / 30.0) + 0.5) * 25);
     }
     
@@ -103,8 +102,7 @@ class Step {
      // calculates the t value used for interpolation of drawing the paper
      progressPercentage = ((foldProgress.x - start.x) * (end.x - start.x) + (foldProgress.y - start.y) * (end.y - start.y)) / ((end.x - start.x) * (end.x - start.x) + (end.y - start.y) * (end.y - start.y));
       
-     fill(0);
-     //text(progressPercentage, 50, 50);
+     fill(0);;
   }
   
   // detects if the mouse's distance from the guide is past the distance threshold using a formula that calculates the perpendicular distance from the start and end points

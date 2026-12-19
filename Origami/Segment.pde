@@ -43,6 +43,7 @@ class Segment {
   
   void display(float t, color col) {
   
+    // used for colour changing the paper partway throught the fold
     if (t >= revealPercent) {
       stroke(0);
       strokeWeight(5);
@@ -54,6 +55,7 @@ class Segment {
       }
       
       if (isQuad) {
+        // draws quad segment
         
         beginShape();
         
@@ -65,7 +67,8 @@ class Segment {
         endShape(CLOSE);
         
       } else {
-       
+        // draws triangle segment
+        
         triangle(p1.position(t).x, p1.position(t).y, p2.position(t).x, p2.position(t).y, p3.position(t).x, p3.position(t).y);
        
       } 
