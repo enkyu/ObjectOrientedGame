@@ -23,8 +23,9 @@ color col; // paper colour
 
 int currentScreen;
 // 0 = start screen
-// 1 = in game
-// 2 = game over
+// 1 = in game screen
+// 2 = game over screen
+// 3 = win screen
 
 Paper paper = new Paper();
 
@@ -68,7 +69,7 @@ void setup() {
   steps.add(new Step(new PVector(400, 700), new PVector(400, 280), new PVector(310, 490), new PVector(490, 490), false));
   
   lives = 3;
-  currentStep = 10;
+  currentStep = 0;
   currentScreen = 0;
   
 }
@@ -179,28 +180,38 @@ void draw() {
     endShape(CLOSE);
     
   } else if (currentScreen == 3) {
-    // game over screen
+    // Win screen
     
     fill(0);
     textSize(50);
     
-    text("You Win!", 310, 300);
+    text("You Win!", 310, 100);
+    
+    fill(col);
+    
+    // draws the final crane
+    triangle(335, 325, 443, 279, 430, 331);
+    triangle(435, 226, 467, 259, 434, 248);
+    triangle(328, 329, 428, 334, 315, 424);
+    triangle(329, 329, 377, 281, 427, 330);
+    triangle(332, 327, 307, 209, 358, 300);
+    triangle(401, 305, 432, 231, 431, 333);
     
     fill(255);
-    rect(400, 450, 200, 100);
+    rect(400, 550, 200, 100);
     
     // draws a back arrow
     fill(col);
     stroke(0);
     beginShape();
     
-    vertex(320, 450);
-    vertex(360, 425);
-    vertex(360, 440);
-    vertex(480, 440);
-    vertex(480, 460);
-    vertex(360, 460);
-    vertex(360, 475);
+    vertex(320, 550);
+    vertex(360, 525);
+    vertex(360, 540);
+    vertex(480, 540);
+    vertex(480, 560);
+    vertex(360, 560);
+    vertex(360, 575);
     
     endShape(CLOSE);
     
@@ -251,7 +262,11 @@ void mousePressed() {
   
   if (currentScreen == 0 && dist(mouseX, mouseY, 400, 400) <= 100) {
     currentScreen = 1;
-  } else if ((currentScreen == 2 || currentScreen == 3) && mouseX > 300 && mouseX < 500 && mouseY > 400 && mouseY < 500) {
+  } else if (currentScreen == 2 && mouseX > 300 && mouseX < 500 && mouseY > 400 && mouseY < 500) {
+    col = color(random(100, 255), random(100, 255), random(100, 255));
+    currentScreen = 0;
+  } else if (currentScreen == 3 && mouseX > 300 && mouseX < 500 && mouseY > 500 && mouseY < 600) {
+    col = color(random(100, 255), random(100, 255), random(100, 255));
     currentScreen = 0;
   }
     
@@ -268,4 +283,8 @@ void updateConfetti() {
     }
   }
   
+}
+
+void keyPressed() {
+  print(mouseX + ", " + mouseY + ", "); 
 }
