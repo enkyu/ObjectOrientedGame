@@ -18,6 +18,8 @@ int currentStep;
 
 ArrayList<Step> steps; // ArrayList of the current and future steps
 
+color col; // paper colour
+
 Paper paper = new Paper();
 
 void setup() {
@@ -27,6 +29,10 @@ void setup() {
   strokeWeight(5);
 
   steps = new ArrayList<Step>();
+  
+  col = color(random(100, 255), random(100, 255), random(100, 255));
+  
+  // encodes the start and end points for each step with their fold lines
   
   // precreases
   steps.add(new Step(new PVector(400, 100), new PVector(400, 700), new PVector(100, 400), new PVector(700, 400), false));
@@ -45,18 +51,19 @@ void setup() {
   steps.add(new Step(new PVector(400, 100), new PVector(400, 700), new PVector(100, 400), new PVector(700, 400), false));
   
   // open & squash
-  steps.add(new Step(new PVector(400, 700), new PVector(400, 100), new PVector(100, 400), new PVector(700, 400), false));
+  steps.add(new Step(new PVector(400, 700), new PVector(400, 280), new PVector(310, 490), new PVector(490, 490), false));
   
   // sides
-  steps.add(new Step(new PVector(700, 400), new PVector(400, 350), new PVector(400, 700), new PVector(600, 300), false));
+  steps.add(new Step(new PVector(400, 700), new PVector(400, 280), new PVector(310, 490), new PVector(490, 490), false));
+  steps.add(new Step(new PVector(400, 700), new PVector(400, 280), new PVector(310, 490), new PVector(490, 490), false));
   
   lives = 99;
-  currentStep = 0;
+  currentStep = 8;
 }
 
 void draw() {
   
-  background(120, 125, 150);
+  background(60, 60, 80);
   
   fill(0);
   textSize(30);
@@ -65,23 +72,7 @@ void draw() {
 
   noStroke();
   
-  // paper
-  //fill(220);
-  //stroke(0);
-  
-  //beginShape();
-  
-  //vertex(400, 100);
-  //vertex(700, 400);
-  //vertex(400, 700);
-  //vertex(100, 400);
-  
-  //vertex(400, 100);
-  
-  //endShape();
-  
-  
-  paper.display(currentStep, steps.get(currentStep).progressPercentage);
+  paper.display(currentStep, steps.get(currentStep).progressPercentage, col);
   
   
   

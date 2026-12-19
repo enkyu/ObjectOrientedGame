@@ -14,7 +14,7 @@ class Step {
   //  0 = fold in progress
   //  1 = fold complete
   
-  float distanceThreshold = 30;
+  float distanceThreshold = 25;
   
   ArrayList<DottedLine> foldLines = new ArrayList<DottedLine>();
   

@@ -1,5 +1,6 @@
 class Paper {
 
+  // encoded vertex information for each step
   Segment[][] segmentsPerStep = {
 
     // step 0
@@ -138,62 +139,240 @@ class Paper {
     },
     
     // step 6
-    {
-      new Segment(new Vertex(new PVector(250, 250)), new Vertex(new PVector(550, 550)), new Vertex(new PVector(400, 700)), new Vertex(new PVector(100, 400)), true, 0),
-      new Segment(new Vertex(new PVector(400, 100), new PVector(100, 400)), new Vertex(new PVector(100, 400)), new Vertex(new PVector(400, 700)), new Vertex(new PVector(700, 400), new PVector(400, 700)), false, 0)
+    {      
+      new Segment(new Vertex(new PVector(400, 700)),
+                  new Vertex(new PVector(250, 550)),
+                  new Vertex(new PVector(400, 400)), false, 0),
+                  
+      new Segment(new Vertex(new PVector(100, 400)),
+                  new Vertex(new PVector(250, 550)),
+                  new Vertex(new PVector(400, 400)), false, 0),
+                         
+      new Segment(new Vertex(new PVector(100, 400)),
+                  new Vertex(new PVector(400, 100), new PVector(100, 400)),
+                  new Vertex(new PVector(400, 400)), false, 0),
+                  
+      new Segment(new Vertex(new PVector(400, 700)),
+                  new Vertex(new PVector(700, 400), new PVector(400, 700)),
+                  new Vertex(new PVector(400, 400)), false, 0),
+                  
+      new Segment(new Vertex(new PVector(400, 100), new PVector(100, 400)),
+                  new Vertex(new PVector(550, 250), new PVector(250, 550)),
+                  new Vertex(new PVector(400, 400)), false, 0),
+                  
+      new Segment(new Vertex(new PVector(700, 400), new PVector(400, 700)),
+                  new Vertex(new PVector(550, 250), new PVector(250, 550)),
+                  new Vertex(new PVector(400, 400)), false, 0),
+                  
+      new Segment(new Vertex(new PVector(400, 100), new PVector(100, 400)),
+                  new Vertex(new PVector(700, 400), new PVector(400, 700)),
+                  new Vertex(new PVector(550, 550)),
+                  new Vertex(new PVector(250, 250)), true, 0.5),
+                  
+      new Segment(new Vertex(new PVector(400, 100), new PVector(100, 400)),
+                  new Vertex(new PVector(550, 250), new PVector(250, 550)),
+                  new Vertex(new PVector(400, 400)), true, 0.5),
+                  
+      new Segment(new Vertex(new PVector(700, 400), new PVector(400, 700)),
+                  new Vertex(new PVector(550, 250), new PVector(250, 550)),
+                  new Vertex(new PVector(400, 400)), true, 0.5)
     },
     
     // step 7
     {
-      new Segment(new Vertex(new PVector(250, 250)), new Vertex(new PVector(550, 550)), new Vertex(new PVector(400, 700)), new Vertex(new PVector(100, 400)), true, 0),
-      new Segment(new Vertex(new PVector(100, 400), new PVector(400, 100)), new Vertex(new PVector(100, 400)), new Vertex(new PVector(400, 700)), new Vertex(new PVector(400, 700), new PVector(700, 400)), false, 0)
+      new Segment(new Vertex(new PVector(400, 700)),
+                  new Vertex(new PVector(250, 550)),
+                  new Vertex(new PVector(400, 400)), false, 0),
+                  
+      new Segment(new Vertex(new PVector(100, 400)),
+                  new Vertex(new PVector(250, 550)),
+                  new Vertex(new PVector(400, 400)), false, 0),
+                         
+      new Segment(new Vertex(new PVector(100, 400)),
+                  new Vertex(new PVector(100, 400), new PVector(400, 100)),
+                  new Vertex(new PVector(400, 400)), false, 0),
+                  
+      new Segment(new Vertex(new PVector(400, 700)),
+                  new Vertex(new PVector(400, 700), new PVector(700, 400)),
+                  new Vertex(new PVector(400, 400)), false, 0),
+      
+      new Segment(new Vertex(new PVector(100, 400), new PVector(400, 100)),
+                  new Vertex(new PVector(400, 700), new PVector(700, 400)),
+                  new Vertex(new PVector(550, 550)),
+                  new Vertex(new PVector(250, 250)), true, 0),
+                  
+      new Segment(new Vertex(new PVector(100, 400), new PVector(400, 100)),
+                  new Vertex(new PVector(250, 550), new PVector(550, 250)),
+                  new Vertex(new PVector(400, 400)), true, 0),
+                  
+      new Segment(new Vertex(new PVector(400, 700), new PVector(700, 400)),
+                  new Vertex(new PVector(250, 550), new PVector(550, 250)),
+                  new Vertex(new PVector(400, 400)), true, 0),
+                  
+                        
+      new Segment(new Vertex(new PVector(100, 400), new PVector(400, 100)),
+                  new Vertex(new PVector(250, 550), new PVector(550, 250)),
+                  new Vertex(new PVector(400, 400)), false, 0.5),
+                  
+      new Segment(new Vertex(new PVector(400, 700), new PVector(700, 400)),
+                  new Vertex(new PVector(250, 550), new PVector(550, 250)),
+                  new Vertex(new PVector(400, 400)), false, 0.5),
+                  
+      new Segment(new Vertex(new PVector(100, 400), new PVector(400, 100)),
+                  new Vertex(new PVector(250, 250)),
+                  new Vertex(new PVector(400, 400)), false, 0.5),
+                  
+      new Segment(new Vertex(new PVector(400, 700), new PVector(700, 400)),
+                  new Vertex(new PVector(550, 550)),
+                  new Vertex(new PVector(400, 400)), false, 0.5)
     },
     
     // step 8 (collapse)
-    {
+    { 
+      new Segment(new Vertex(new PVector(400, 700)),
+                  new Vertex(new PVector(250, 550)),
+                  new Vertex(new PVector(400, 400)), false, 0),
       
-      // bottom diamond
-      new Segment(new Vertex(new PVector(400, 400)), new Vertex(new PVector(550, 550)), new Vertex(new PVector(400, 700)), new Vertex(new PVector(250, 550)), false, 0),
+      new Segment(new Vertex(new PVector(400, 700)),
+                  new Vertex(new PVector(550, 550)),
+                  new Vertex(new PVector(400, 400)), false, 0),
+      
+      
+      new Segment(new Vertex(new PVector(100, 400), new PVector(400, 700)),
+                  new Vertex(new PVector(250, 550)),
+                  new Vertex(new PVector(400, 400)), false, 0),
+                  
+      new Segment(new Vertex(new PVector(700, 400), new PVector(400, 700)),
+                  new Vertex(new PVector(550, 550)),
+                  new Vertex(new PVector(400, 400)), false, 0),
+                  
+      new Segment(new Vertex(new PVector(100, 400), new PVector(400, 700)),
+                  new Vertex(new PVector(250, 550)),
+                  new Vertex(new PVector(400, 400)), true, 0.5),
+                  
+      new Segment(new Vertex(new PVector(700, 400), new PVector(400, 700)),
+                  new Vertex(new PVector(550, 550)),
+                  new Vertex(new PVector(400, 400)), true, 0.5),
+      
+      new Segment(new Vertex(new PVector(700, 400), new PVector(400, 700)),
+                  new Vertex(new PVector(550, 250), new PVector(550, 550)),
+                  new Vertex(new PVector(400, 400)), false, 0),
+      
+      new Segment(new Vertex(new PVector(100, 400), new PVector(400, 700)),
+                  new Vertex(new PVector(250, 250), new PVector(250, 550)),
+                  new Vertex(new PVector(400, 400)), false, 0),
       
       new Segment(new Vertex(new PVector(400, 100), new PVector(400, 700)),
-                  new Vertex(new PVector(550, 250), new PVector(550, 550)),
-                  new Vertex(new PVector(400, 400)),
                   new Vertex(new PVector(250, 250), new PVector(250, 550)),
-                  false, 0),
+                  new Vertex(new PVector(400, 400)), false, 0),
                   
       new Segment(new Vertex(new PVector(400, 100), new PVector(400, 700)),
                   new Vertex(new PVector(550, 250), new PVector(550, 550)),
-                  new Vertex(new PVector(400, 400)),
+                  new Vertex(new PVector(400, 400)), false, 0),
+                  
+      new Segment(new Vertex(new PVector(400, 100), new PVector(400, 700)),
                   new Vertex(new PVector(250, 250), new PVector(250, 550)),
-                  true, 0.5)
+                  new Vertex(new PVector(400, 400)), true, 0.5),
+                  
+      new Segment(new Vertex(new PVector(400, 100), new PVector(400, 700)),
+                  new Vertex(new PVector(550, 250), new PVector(550, 550)),
+                  new Vertex(new PVector(400, 400)), true, 0.5)
+     
     },
     
-    {},
-    {},
-    {},
-    {},
-
+    // step 9
+    { 
+      new Segment(new Vertex(new PVector(400, 700)),
+                  new Vertex(new PVector(400, 490)),
+                  new Vertex(new PVector(310, 490)), false, 0),
+                  
+      new Segment(new Vertex(new PVector(400, 700)),
+                  new Vertex(new PVector(400, 490)),
+                  new Vertex(new PVector(490, 490)), false, 0),
+                   
+      new Segment(new Vertex(new PVector(400, 700), new PVector(400,280)),
+                  new Vertex(new PVector(400, 400)),
+                  new Vertex(new PVector(310, 490)), true, 0),
+                  
+      new Segment(new Vertex(new PVector(400, 700), new PVector(400,280)),
+                  new Vertex(new PVector(400, 400)),
+                  new Vertex(new PVector(490, 490)), true, 0),
+                  
+      new Segment(new Vertex(new PVector(400, 700), new PVector(400,280)),
+                  new Vertex(new PVector(400, 490)),
+                  new Vertex(new PVector(310, 490)), false, 0.5),
+                  
+      new Segment(new Vertex(new PVector(400, 700), new PVector(400,280)),
+                  new Vertex(new PVector(400, 490)),
+                  new Vertex(new PVector(490, 490)), false, 0.5),
+                           
+      new Segment(new Vertex(new PVector(250, 550), new PVector(400, 490)),
+                  new Vertex(new PVector(310, 490)),
+                  new Vertex(new PVector(400, 700)), false, 0),
+                  
+      new Segment(new Vertex(new PVector(250, 550), new PVector(400, 490)),
+                  new Vertex(new PVector(310, 490)),
+                  new Vertex(new PVector(400, 700)), true, 0.5),
+                  
+      new Segment(new Vertex(new PVector(250, 550), new PVector(400, 490)),
+                  new Vertex(new PVector(310, 490)),
+                  new Vertex(new PVector(400, 700), new PVector(400, 280)), true, 0),
+                               
+      new Segment(new Vertex(new PVector(550, 550), new PVector(400, 490)),
+                  new Vertex(new PVector(490, 490)),
+                  new Vertex(new PVector(400, 700)), false, 0),
+                  
+      new Segment(new Vertex(new PVector(550, 550), new PVector(400, 490)),
+                  new Vertex(new PVector(490, 490)),
+                  new Vertex(new PVector(400, 700)), true, 0.5),
+                  
+      new Segment(new Vertex(new PVector(550, 550), new PVector(400, 490)),
+                  new Vertex(new PVector(490, 490)),
+                  new Vertex(new PVector(400, 700), new PVector(400, 280)), true, 0),
+                 
+    },
+    
+    // step 10
+    {
+      new Segment(new Vertex(new PVector(400, 100)),
+                  new Vertex(new PVector(700, 400)),
+                  new Vertex(new PVector(400, 700)),
+                  new Vertex(new PVector(100, 400)), true, 0)
+    },
+    
+    // temp step
+    {
+      new Segment(new Vertex(new PVector(400, 100)),
+                  new Vertex(new PVector(700, 400)),
+                  new Vertex(new PVector(400, 700)),
+                  new Vertex(new PVector(100, 400)), true, 0)
+    },
+    
+    // temp step
+    {
+      new Segment(new Vertex(new PVector(400, 100)),
+                  new Vertex(new PVector(700, 400)),
+                  new Vertex(new PVector(400, 700)),
+                  new Vertex(new PVector(100, 400)), true, 0)
+    },
   };
 
   Paper() {
   }
 
-  void display(int currentStep, float t) {
-
+ 
+ // displays each Segment for the current step
+  void display(int currentStep, float t, color col) {
+  
     fill(255);
     stroke(0);
-
+  
     beginShape();
     for (int i = 0; i < segmentsPerStep[currentStep].length; i++) {
-
-      segmentsPerStep[currentStep][i].display(t);
-      //vertex(verticesPerStep[currentStep][i].position(t).x, verticesPerStep[currentStep][i].position(t).y);
+  
+      segmentsPerStep[currentStep][i].display(t, col);
+        
     }
     endShape(CLOSE);
-  }
-
-
-
-  void update() {
   }
 }

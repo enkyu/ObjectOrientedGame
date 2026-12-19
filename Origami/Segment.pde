@@ -41,14 +41,14 @@ class Segment {
     
   }
   
-  void display(float t) {
+  void display(float t, color col) {
   
     if (t >= revealPercent) {
       stroke(0);
       strokeWeight(5);
       
       if (isColour) {
-        fill(255, 0, 0);
+        fill(col);
       } else {
         fill(255); 
       }
